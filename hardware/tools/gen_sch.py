@@ -150,7 +150,10 @@ SCH = {
     "C3": (210.82, 66.04, 0, False),
     "R3": (287.02, 66.04, 0, False),
     "R4": (289.56, 90.17, 0, False),
-    "C4": (302.26, 59.69, 0, False),
+    "C4": (345.44, 59.69, 0, False),
+    "R8": (299.72, 74.93, 90, False),
+    "R9": (311.15, 90.17, 0, False),
+    "D2": (354.33, 109.22, 0, False),
     "J2": (330.2, 78.74, 0, False),
     # RS485
     "U3": (264.16, 190.5, 0, False),
@@ -390,15 +393,28 @@ def draw(S):
     S.pwr("C3", "2", "GND")
     S.pwr("U2", "8", "SPA_5V")
     S.pwr("U2", "5", "GND_SPA")
-    W(("U2", "7"), ("J2", "3"))
-    W(("R3", "2"), (S.P("R3", "2")[0], S.P("U2", "7")[1]))
+    # SDA: U2 -> R8 (10R) -> J2.3, R3 pull-up tap on the ISO side
+    sda2 = S.P("U2", "7")
+    r8a, r8b = sorted([S.P("R8", "1"), S.P("R8", "2")])
+    W(sda2, r8a)
+    W(r8b, ("J2", "3"))
+    W(("R3", "2"), (S.P("R3", "2")[0], sda2[1]))
     S.pwr("R3", "1", "SPA_5V")
+    # SCL: U2 -> down -> R9 (10R, vertical) -> J2.2, R4 pull-up tap on the ISO side
     s2 = S.P("U2", "6")
     j2 = S.P("J2", "2")
     yb = 100.33
-    xs = j2[0] - 12.7
-    W(s2, (s2[0] + 5.08, s2[1]), (s2[0] + 5.08, yb), (xs, yb), (xs, j2[1]), j2)
+    xs = S.P("R9", "1")[0]
+    r9t, r9b = sorted([S.P("R9", "1"), S.P("R9", "2")], key=lambda q: q[1])
+    W(s2, (s2[0] + 5.08, s2[1]), (s2[0] + 5.08, yb), (xs, yb), r9b)
+    W(r9t, (xs, j2[1]), j2)
     W(("R4", "2"), (S.P("R4", "2")[0], yb))
+    # TVS on the cable side
+    S.label_at("SDA_CON", (r8b[0] + 2.54, r8b[1]), (1, 0))
+    S.label_at("SCL_CON", (xs + 2.54, j2[1]), (1, 0))
+    S.label("D2", "1", "SDA_CON")
+    S.label("D2", "2", "SCL_CON")
+    S.pwr("D2", "3", "GND_SPA", bend=True)
     S.pwr("R4", "1", "SPA_5V")
     S.pwr("C4", "1", "SPA_5V")
     S.pwr("C4", "2", "GND_SPA")
@@ -510,7 +526,7 @@ def main():
 
     notes = [
         (25.4, 40.64, "Mains 230 V AC. >= 8 mm creepage to everything else (keep-out + milled slot under PS1)."),
-        (205.74, 40.64, "I2C isolation: ESP side (GND) | spa side (GND_SPA). R3/R4 not fitted - the pack has pull-ups."),
+        (205.74, 40.64, "I2C isolation: ESP side (GND) | spa side (GND_SPA). R3/R4 not fitted (pack has pull-ups). R8/R9 + D2 protect the cable."),
         (25.4, 152.4, "WT32-ETH01 on two 1x13 sockets. Powered on 5V only (never 5V and 3V3 together)."),
         (205.74, 160.02, "RS485 / Modbus RTU to the pump drives. JP1 = 120R termination, fit at the bus end."),
     ]
