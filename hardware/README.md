@@ -13,7 +13,7 @@ Carrier PCB for the [WT32-ETH01 + ATV32 config](../esphome/spa-controller-wt32-e
 | Mains | J1 (L, N), F1 T250mA 5x20, RV1 275 VAC varistor, PS1 HLK-PM01 (5 V / 0.6 A) | Left-hand third of the board. 8 mm keep-out band plus a milled slot under PS1 separate it from everything else; closest mains-to-SELV copper is 10 mm. |
 | ESP32 | U1 WT32-ETH01 on 2x 1x13 female headers, C1/C2 on 5 V | RJ45 overhangs the bottom edge; the board has a notch under the jack. Powered on its 5V pin only. |
 | Programming | J4: GND, TX, RX, IO0, EN | 3.3 V USB-UART adapter. Pull IO0 to GND while resetting to flash. |
-| Spa I2C | U2 ISO1540, J2 2x4 IDC header to the Gecko CO port, R1/R2 4k7 pull-ups on the ESP side | Barrier under U2: separate ground pours (GND / GND_SPA) with a keep-out in between. R3/R4 (spa-side pull-ups) are not fitted - the pack has its own. |
+| Spa I2C | U2 ISO1540, J2 JST-EH 8-pin header (B8B-EH-A, 2.5 mm) for the original in.touch cable to the Gecko CO port; pin numbers match the 2x4 CO port (2 SCL, 3 SDA, 4 5V, 8 GND, 6 = 12V not connected), R1/R2 4k7 pull-ups on the ESP side | Barrier under U2: separate ground pours (GND / GND_SPA) with a keep-out in between. R3/R4 (spa-side pull-ups) are not fitted - the pack has its own. |
 | RS485 | U3 MAX3485, D1 SM712, R6/R7 680R bias, R5 120R + JP1 termination, J3 terminal (D1/A+, D0/B-, 0V) | Fit JP1 if the board is at one end of the bus. |
 
 Pin use matches the ESPHome config: I2C SDA IO4, SCL IO32; RS485 TX IO17, RX IO5, DE/RE IO33.
@@ -36,6 +36,8 @@ Pin use matches the ESPHome config: I2C SDA IO4, SCL IO32; RS485 TX IO17, RX IO5
 | `gecko-carrier/docs/` | Schematic (PDF/PNG) and layer renders |
 | `gecko-carrier/drc-report.txt` | DRC result (only cosmetic silkscreen warnings) |
 | `tools/` | The generator scripts |
+
+**Note (v0.3):** the schematic and BOM use the JST-EH header for J2; the PCB in this folder still has the old 2x4 IDC footprint until the hand-edited layout replaces it.
 
 ## Regenerating
 

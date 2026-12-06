@@ -151,7 +151,7 @@ SCH = {
     "R3": (287.02, 66.04, 0, False),
     "R4": (289.56, 90.17, 0, False),
     "C4": (302.26, 59.69, 0, False),
-    "J2": (320.04, 76.2, 0, False),
+    "J2": (330.2, 78.74, 0, False),
     # RS485
     "U3": (264.16, 190.5, 0, False),
     "C5": (243.84, 175.26, 0, False),
@@ -169,7 +169,7 @@ SCH = {
 }
 
 # Where to put the value text when the default (below-left) collides with wiring.
-VALUE_POS = {"J3": "below", "J4": "below", "JP1": "below", "PS1": "above"}
+VALUE_POS = {"J2": "below", "J3": "below", "J4": "below", "JP1": "below", "PS1": "above"}
 
 POWER_NETS = {"+5V": "up", "+3V3": "up", "SPA_5V": "up", "GND": "down", "GND_SPA": "down"}
 
@@ -396,14 +396,15 @@ def draw(S):
     s2 = S.P("U2", "6")
     j2 = S.P("J2", "2")
     yb = 100.33
-    W(s2, (s2[0] + 5.08, s2[1]), (s2[0] + 5.08, yb), (j2[0] + 12.7, yb), (j2[0] + 12.7, j2[1]), j2)
+    xs = j2[0] - 12.7
+    W(s2, (s2[0] + 5.08, s2[1]), (s2[0] + 5.08, yb), (xs, yb), (xs, j2[1]), j2)
     W(("R4", "2"), (S.P("R4", "2")[0], yb))
     S.pwr("R4", "1", "SPA_5V")
     S.pwr("C4", "1", "SPA_5V")
     S.pwr("C4", "2", "GND_SPA")
     S.pwr("J2", "4", "SPA_5V")
     S.pwr("J2", "8", "GND_SPA", bend=True)
-    for n in ("1", "5", "7", "6"):
+    for n in ("1", "5", "6", "7"):
         S.nc("J2", n)
 
     # ---- RS485 ----

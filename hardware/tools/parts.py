@@ -36,6 +36,9 @@ SYMBOLS = {
     "Conn_2x4": dict(prefix="J", w=10.16, pins=[
         ("1", "NC", "L", 0), ("3", "SDA", "L", 1), ("5", "NC", "L", 2), ("7", "NC", "L", 3),
         ("2", "SCL", "R", 0), ("4", "5V", "R", 1), ("6", "12V", "R", 2), ("8", "GND", "R", 3)]),
+    "Conn_1x8": dict(prefix="J", w=7.62, pins=[
+        ("1", "NC", "L", 0), ("2", "SCL", "L", 1), ("3", "SDA", "L", 2), ("4", "5V", "L", 3),
+        ("5", "NC", "L", 4), ("6", "12V", "L", 5), ("7", "NC", "L", 6), ("8", "GND", "L", 7)]),
     "MountingHole": dict(prefix="H", w=5.08, pins=[]),
 }
 
@@ -71,7 +74,7 @@ PARTS = [
     ("C4", "C", "100nF", "Capacitor_SMD:C_0805_2012Metric", {"1": "SPA_5V", "2": "GND_SPA"}, (305, 55)),
     ("R3", "R", "4k7 DNP", "Resistor_SMD:R_0805_2012Metric", {"1": "SPA_5V", "2": "SDA_SPA"}, (285, 55)),
     ("R4", "R", "4k7 DNP", "Resistor_SMD:R_0805_2012Metric", {"1": "SPA_5V", "2": "SCL_SPA"}, (295, 55)),
-    ("J2", "Conn_2x4", "Gecko CO port", "Connector_IDC:IDC-Header_2x04_P2.54mm_Vertical",
+    ("J2", "Conn_1x8", "Gecko CO cable (JST-EH 8p)", "Connector_JST:JST_EH_B8B-EH-A_1x08_P2.50mm_Vertical",
      {"1": None, "3": "SDA_SPA", "5": None, "7": None, "2": "SCL_SPA", "4": "SPA_5V", "6": None, "8": "GND_SPA"},
      (330, 75)),
     # --- RS485 / Modbus ---
